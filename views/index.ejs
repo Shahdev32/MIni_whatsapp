@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Whatsapp App</title>
+    <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+    <h1>All Chats</h1>
+
+    <form method="GET" action="/chats/new">
+        <button>New Chat</button>
+      </form>   
+
+    <% for (let chat of chats) { %>
+        <div class="chat">
+            <p><strong>From:</strong> <%= chat.from %></p>
+
+            <div class="msg">
+                <form method="GET" action="/chats/<%= chat._id %>/edit">
+                    <button>Edit</button>
+                </form>
+                <br>
+                <!-- Delete Form -->
+    <form method="POST" action="/chats/<%= chat._id %>?_method=DELETE">
+        <button>Delete</button>
+    </form>
+                <p><%= chat.msg %></p>
+            </div>
+
+            <p><strong>Received by:</strong> <%= chat.to %></p>
+        </div>
+        <% if (chat.created_at) { %>
+            <p><%= chat.created_at.toString().split(" ")[4] %></p>
+            <p><%= chat.created_at.toString().split(" ").slice(0,4).join("-") %></p>
+        <% } %>
+
+        <hr>
+        <br><br>
+    <% } %>
+
+</body>
+</html>

@@ -1,0 +1,25 @@
+ Node modules
+node_modules/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Environment variables
+.env
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE/editor files
+.vscode/
+.idea/
+
+# Build or temporary folders
+dist/
+build/
+
+# MongoDB database files (if local storage)
+*.db
